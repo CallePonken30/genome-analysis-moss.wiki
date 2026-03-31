@@ -3,6 +3,8 @@ Welcome to the genome-analysis-moss wiki!
 # Genome Analysis Project – Paper 2
 
 ## Overview
+Hello :) My name is Carl Humborg!
+
 This project is based on the paper: Zhou et al. (2023), Chromosome-level genome assembly of *Niphotrichum japonicum*.
 
 The aim is to reproduce key bioinformatics analyses from the paper and understand how genome structure and gene expression contribute to heat stress tolerance in moss.
