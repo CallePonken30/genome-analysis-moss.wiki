@@ -11,7 +11,5 @@ Each entry contains:
 
 ---
 
-## Example entry
-
 ### 2026-03-31
 Today I started my Wiki, and wrote the first daily log ;).
