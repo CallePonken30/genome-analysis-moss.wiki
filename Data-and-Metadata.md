@@ -37,4 +37,4 @@ Metadata describes each sample and includes:
 
 Metadata is stored in:
 
-docs/sample_metadata.tsv
+data/metadata/sample_metadata.tsv
