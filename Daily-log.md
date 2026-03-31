@@ -1,6 +1,6 @@
-
-## Format
-Each entry contains:
+## Overview
+Here I will document every time I work on the project :) 
+The format will look something like this:
 
 - Date  
 - What was done  
