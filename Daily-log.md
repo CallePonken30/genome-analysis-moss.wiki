@@ -13,9 +13,5 @@ Each entry contains:
 
 ## Example entry
 
-### 2026-04-08
-Started project setup.  
-Created GitHub repository and folder structure.  
-Wrote initial project plan.  
-
-Next step: prepare metadata and locate data on UPPMAX.
+### 2026-03-31
+Today I started my Wiki, and wrote the first daily log ;).
