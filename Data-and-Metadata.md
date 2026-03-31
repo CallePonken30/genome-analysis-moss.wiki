@@ -8,6 +8,7 @@ Types of data include:
 - Nanopore long-read sequencing data (genome assembly)
 - Illumina short-read sequencing data (polishing)
 - RNA-seq data (gene expression analysis)
+- Hi-C data for chromosome-level scaffolding
 
 ---
 
