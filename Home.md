@@ -8,7 +8,7 @@ Hello :) My name is Carl Humborg!
 ## Project overview
 This project wants to reproduce and understand the bioinformatics analyses presented in the paper:
 
-Zhou et al. (2023) – Chromosome-level genome assembly of *Niphotrichum japonicum* provides new insights into heat stress responses in mosses.
+Zhou et al. (2023): Chromosome-level genome assembly of *Niphotrichum japonicum* provides new insights into heat stress responses in mosses.
 I will try to reconstruct the genome assembly workflow, evaluate genome quality, perform genome annotation, and analyse gene expression under heat stress conditions.
 
 
@@ -70,7 +70,7 @@ The planned workflow is:
 
 
 ## Time frame and checkpoints
-The project will try to follow the timeline:
+The project will try to follow this timeline:
 
 - Early April: repository setup and project planning
 - Mid April: genome assembly and polishing
