@@ -16,3 +16,6 @@ I encountered no problems.
 
 The next steps are that I have to clean up my project plan more and dive deeper into this project. I also have to do further steps in the genome project. I will also do the trimming and next steps in the preprocessing.
 
+### 2026-04-07
+
+### 2026-04-08
