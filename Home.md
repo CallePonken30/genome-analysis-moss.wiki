@@ -1,11 +1,9 @@
 Welcome to the genome-analysis-moss wiki!
 
-# Genome Analysis Project – Paper 2
+# Project plan: Genome Analysis (Paper 2)
 
 ## Overview
 Hello :) My name is Carl Humborg!
-
-# Project plan: Genome Analysis (Paper 2)
 
 ## Project overview
 This project wants to reproduce and understand the bioinformatics analyses presented in the paper:
