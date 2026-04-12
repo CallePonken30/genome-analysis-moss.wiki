@@ -20,3 +20,13 @@ No major issues remain at this stage, but I need to take resources more into acc
 
 ### 2026-04-08
 I checked the Assembly and it ran and looks good :) I began doing the code for polishing using Pilon and submitted it on 4 cores for four hours, but Pelle is having maintenance done so it will begin at 20:00. I updated my GitHub as well.
+
+### 2026-04-12
+Today I did Busco and Quast.
+
+
+First, I ran QUAST to compare the original assembly with the polished one. The results showed that the number of contigs stayed the same (48), which is good since polishing should not change the structure. There was a small increase in total length (~16.90 Mb → ~16.93 Mb) and a slight improvement in N50 (~2.097 Mb → ~2.102 Mb). GC content stayed basically the same. So overall, small improvements, which is expected after polishing.
+
+After that, I ran BUSCO using the embryophyta_odb10 dataset. The results showed around 9.4% complete BUSCOs and about 90% missing. At first this looked pretty bad, but it actually makes sense because this assembly only represents chromosome 3 and not the full genome. So most conserved genes are simply not present here.
+
+I also updated my methods and results folder to reflect what I have done so far.
