@@ -2,7 +2,7 @@
 
 # Methods & Results
 
-## Quality control of sequencing reads (FastQC)
+## Quality control (FastQC)
 
 FastQC was used to check the quality of the Illumina reads before and after trimming.  
 The raw dataset contained about **21 million reads**, with lengths between **30–150 bp** and a GC content of **~41%**.
@@ -13,7 +13,7 @@ So nothing weird here. Just a small cleanup step, which is what we want.
 
 
 
-## Read trimming and filtering (Trimmomatic)
+## Trimming and filtering (Trimmomatic)
 
 Trimmomatic was used to remove low-quality bases and short reads.
 
@@ -23,7 +23,7 @@ Overall, trimming improved read quality without losing too much data.
 
 
 
-## Genome assembly of long reads (Flye)
+## Genome assembly (Flye)
 
 Genome assembly was performed using Flye on Nanopore long reads.
 
@@ -37,7 +37,7 @@ The final assembly:
 So overall, pretty solid for a chromosome-level subset. Not fully contiguous, but that’s expected.
 
 
-## Assembly polishing with short reads (Pilon)
+## Assembly polishing (Pilon)
 
 The assembly was polished using Pilon with Illumina reads mapped back to the genome.
 
