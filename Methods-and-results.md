@@ -1,0 +1,85 @@
+## Here I will write my methods and results
+
+# Methods & Results
+
+## Quality control of sequencing reads (FastQC)
+
+FastQC was used to check the quality of the Illumina reads before and after trimming.  
+The raw dataset contained about **21 million reads**, with lengths between **30–150 bp** and a GC content of **~41%**.
+
+After trimming, the number of reads dropped slightly to around **19.9 million**, and the shortest reads (<50 bp) were removed. GC content stayed basically the same.
+
+So nothing weird here. Just a small cleanup step, which is what we want.
+
+
+
+## Read trimming and filtering (Trimmomatic)
+
+Trimmomatic was used to remove low-quality bases and short reads.
+
+You can see from the FastQC comparison that mainly short reads and probably some low-quality ends were removed. The drop in total reads (~1 million) is not huge, so the input data was already pretty good.
+
+Overall, trimming improved read quality without losing too much data.
+
+
+
+## Genome assembly of long reads (Flye)
+
+Genome assembly was performed using Flye on Nanopore long reads.
+
+The final assembly:
+- **48 contigs**
+- total size ~**16.9 Mb**
+- **N50 ~2.1 Mb**
+- largest contig ~**3.6 Mb**
+- mean coverage ~**578×**
+
+So overall, pretty solid for a chromosome-level subset. Not fully contiguous, but that’s expected.
+
+
+## Assembly polishing with short reads (Pilon)
+
+The assembly was polished using Pilon with Illumina reads mapped back to the genome.
+
+Coverage during polishing was high (~288×), which is good.
+
+A large number of corrections were made:
+- many SNPs
+- quite a lot of small insertions and deletions
+
+So polishing clearly did something. At the same time, the number of contigs and total size (~17 Mb) stayed basically the same, meaning only the sequence accuracy improved, not the structure.
+
+
+
+## Assembly quality evaluation (QUAST and BUSCO)
+
+### QUAST
+
+QUAST was used to compare the assembly before and after polishing.
+
+Results:
+- contigs: **48 → 48**
+- total length: **~16.90 Mb → ~16.93 Mb**
+- N50: **~2.097 Mb → ~2.102 Mb**
+- GC: ~**42% (stable)**
+
+So small improvements, nothing dramatic. Which is exactly what polishing should do.
+
+
+
+### BUSCO
+
+BUSCO was run using the *embryophyta_odb10* dataset.
+
+Results:
+- **Complete: ~9.4%**
+- **Missing: ~90%**
+
+At first this looks bad, but it actually makes sense.  
+This is only **chromosome 3**, not a full genome, so most conserved genes are simply not present in this dataset.
+
+So the low BUSCO score reflects that the assembly is partial, not that it is low quality.
+
+
+
+
