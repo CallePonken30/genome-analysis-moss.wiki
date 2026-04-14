@@ -5,9 +5,9 @@
 ## Quality control (FastQC)
 
 FastQC was used to check the quality of the Illumina reads before and after trimming.  
-The raw dataset contained about **21 million reads**, with lengths between **30–150 bp** and a GC content of **~41%**.
+The raw dataset contained about 21 million reads, with lengths between 30–150 bp and a GC content of ~41%.
 
-After trimming, the number of reads dropped slightly to around **19.9 million**, and the shortest reads (<50 bp) were removed. GC content stayed basically the same.
+After trimming, the number of reads dropped slightly to around 19.9 million, and the shortest reads (<50 bp) were removed. GC content stayed basically the same.
 
 So nothing weird here. Just a small cleanup step, which is what we want.
 
@@ -28,11 +28,11 @@ Overall, trimming improved read quality without losing too much data.
 Genome assembly was performed using Flye on Nanopore long reads.
 
 The final assembly:
-- **48 contigs**
-- total size ~**16.9 Mb**
+- 48 contigs
+- total size ~16.9 Mb
 - **N50 ~2.1 Mb**
-- largest contig ~**3.6 Mb**
-- mean coverage ~**578×**
+- largest contig ~3.6 Mb
+- mean coverage ~578×
 
 So overall, pretty solid for a chromosome-level subset. Not fully contiguous, but that’s expected.
 
@@ -58,10 +58,10 @@ So polishing clearly did something. At the same time, the number of contigs and 
 QUAST was used to compare the assembly before and after polishing.
 
 Results:
-- contigs: **48 → 48**
-- total length: **~16.90 Mb → ~16.93 Mb**
-- N50: **~2.097 Mb → ~2.102 Mb**
-- GC: ~**42% (stable)**
+- contigs: 48 → 48
+- total length: ~16.90 Mb → ~16.93 Mb
+- N50: ~2.097 Mb → ~2.102 Mb
+- GC: ~42% (stable)
 
 So small improvements, nothing dramatic. Which is exactly what polishing should do.
 
@@ -72,11 +72,11 @@ So small improvements, nothing dramatic. Which is exactly what polishing should 
 BUSCO was run using the *embryophyta_odb10* dataset.
 
 Results:
-- **Complete: ~9.4%**
-- **Missing: ~90%**
+- Complete: ~9.4%
+- Missing: ~90%
 
 At first this looks bad, but it actually makes sense.  
-This is only **chromosome 3**, not a full genome, so most conserved genes are simply not present in this dataset.
+This is only chromosome 3, not a full genome, so most conserved genes are simply not present in this dataset.
 
 So the low BUSCO score reflects that the assembly is partial, not that it is low quality.
 
