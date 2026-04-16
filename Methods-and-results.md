@@ -63,7 +63,7 @@ Results:
 - N50: ~2.097 Mb → ~2.102 Mb
 - GC: ~42% (stable)
 
-So small improvements, nothing dramatic. Which is exactly what polishing should do.
+So small improvements.
 
 
 
