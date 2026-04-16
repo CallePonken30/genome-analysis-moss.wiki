@@ -27,6 +27,18 @@ Today I did Busco and Quast.
 
 First, I ran QUAST to compare the original assembly with the polished one. The results showed that the number of contigs stayed the same (48), which is good since polishing should not change the structure. There was a small increase in total length (~16.90 Mb → ~16.93 Mb) and a slight improvement in N50 (~2.097 Mb → ~2.102 Mb). GC content stayed basically the same. So overall, small improvements, which is expected after polishing.
 
-After that, I ran BUSCO using the embryophyta_odb10 dataset. The results showed around 9.4% complete BUSCOs and about 90% missing. At first this looked pretty bad, but it actually makes sense because this assembly only represents chromosome 3 and not the full genome. So most conserved genes are simply not present here.
+After that, I ran BUSCO using the embryophyta_odb10 dataset. The results showed around 9.4% complete BUSCOs and about 90% missing. At first this looked pretty bad, but it actually makes sense because this assembly only represents chromosome 3 and not the full genome. So most conserved genes are simply not present here. However, I got a lot of files...
 
 I also updated my methods and results folder to reflect what I have done so far.
+
+### 2026-04-15
+
+Today I started working on the RNA-seq part.
+
+I linked the transcriptomic reads from the project directory into my own folder structure under data/raw_data/rna/. I separated the control and heat-treated samples.
+
+After that, I mapped the RNA-seq reads to my polished chromosome 3 assembly using HISAT2. Once the reads were aligned, I converted them into sorted BAM files with samtools. In the end, I merged all the samples into one combined BAM file (rna_all.sorted.bam), which I’ll use as input/evidence for BRAKER.
+
+The mapping step worked fine overall, no major issues. The alignment rate was around 9%. Tt makes sense because the reads are from the whole genome and I’m only mapping against chromosome 3.
+
+Next step is to run BRAKER for the genome annotation.
