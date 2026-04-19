@@ -42,3 +42,11 @@ After that, I mapped the RNA-seq reads to my polished chromosome 3 assembly usin
 The mapping step worked fine overall, no major issues. The alignment rate was around 9%. Tt makes sense because the reads are from the whole genome and I’m only mapping against chromosome 3.
 
 Next step is to run BRAKER for the genome annotation.
+
+### 2026-04-19
+
+Today I set up and initiated the BRAKER run for structural genome annotation on chromosome 3. I configured the job using 4 CPU cores and 12 hours runtime on UPPMAX.
+
+The job started successfully and entered the GeneMark-ET step, which uses RNA-seq data as evidence for gene prediction. Everything seems to be running as expected so far, and I am monitoring the progress through the BRAKER log file.
+
+The next step will be to let the run finish and then evaluate the predicted gene models.
