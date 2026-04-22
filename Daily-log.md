@@ -50,3 +50,11 @@ Today I set up and initiated the BRAKER run for structural genome annotation on 
 The job started successfully and entered the GeneMark-ET step, which uses RNA-seq data as evidence for gene prediction. Everything seems to be running as expected so far, and I am monitoring the progress through the BRAKER log file.
 
 The next step will be to let the run finish and then evaluate the predicted gene models.
+
+I attempted to run BRAKER for structural annotation using RNA-seq data as evidence. The job started correctly and reached the GeneMark-ET step, but failed due to a missing GeneMark license on UPPMAX.
+
+### 2026-04-21
+
+After confirming this with the course staff, I switched approach and instead used AUGUSTUS for ab initio gene prediction. I ran AUGUSTUS on the polished chromosome 3 assembly and successfully generated a GFF file with predicted gene models.
+
+The run completed without issues and resulted in around 2700 predicted genes.
