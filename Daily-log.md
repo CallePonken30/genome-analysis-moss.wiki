@@ -53,15 +53,21 @@ The next step will be to let the run finish and then evaluate the predicted gene
 
 I attempted to run BRAKER for structural annotation using RNA-seq data as evidence. The job started correctly and reached the GeneMark-ET step, but failed due to a missing GeneMark license on UPPMAX.
 
-### 2026-04-21
+### 2026-04-20
 
 After confirming this with the TA (thank you for the help Rustem :)), I switched approach and instead used AUGUSTUS for ab initio gene prediction. I ran AUGUSTUS on the polished chromosome 3 assembly and successfully generated a GFF file with predicted gene models.
 
 The run completed without issues and resulted in around 2700 predicted genes.
 
-### 2026-04-22
+### 2026-04-21
 
 Today I worked on functional annotation. Since InterProScan was not available on UPPMAX, I used HMMER with the Pfam database instead.
 To be able to run HMMER, I first ran AUGUSTUS again with protein output enabled (unlike the initial run which only produced gene models). I then extracted the predicted protein sequences and used them as input for hmmscan.
 
 The analysis identified over 11,000 domain matches, with around 64% of the proteins containing at least one conserved domain. The most common domains were LRR, PPR, and WD40, which are typical for plant-related genomes.
+
+### 2026-04-22
+
+I performed differential expression analysis using DESeq2. After counting reads with featureCounts, I compared control and heat-treated samples.
+
+A total of 669 genes were analyzed after filtering, and 220 genes were found to be significantly differentially expressed. Several genes showed strong up- and downregulation, indicating a clear response to heat stress.
