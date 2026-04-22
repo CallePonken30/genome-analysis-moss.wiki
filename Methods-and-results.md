@@ -92,6 +92,16 @@ This is a reasonable number for a single chromosome. However, the prediction is 
 
 So the annotation gives a good approximation of gene content, but the accuracy is likely lower than a full BRAKER-based annotation.
 
+## Functional annotation (HMMER)
 
+Functional annotation was performed using HMMER (hmmscan) against the Pfam database (version 35.0). InterProScan was not available on UPPMAX, so HMMER was used as an alternative to identify conserved protein domains.
+Gene prediction was first carried out using AUGUSTUS. In addition to the initial AUGUSTUS run that generated gene models (GFF), a second run was performed with protein output enabled in order to extract predicted protein sequences. These protein sequences were then used as input for the HMMER analysis.
+
+A total of ~11,800 domain matches were identified across the predicted protein set. Approximately 1699 out of 2653 proteins (~64%) contained at least one recognizable domain.
+
+The most common domains included leucine-rich repeats (LRR), pentatricopeptide repeats (PPR), WD40 repeats, and zinc-finger domains, which are associated with protein–protein interactions and gene regulation.
+These results indicate that a substantial fraction of the predicted gene models could be functionally annotated.
+
+Approximately 5600 domain matches had E-values below 1e-5, indicating a large number of highly confident annotations. The presence of well-characterized domains such as HSP70, lipoxygenases, and glucan synthases further supports the biological validity of the predicted gene models.
 
 
