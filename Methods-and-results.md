@@ -104,4 +104,15 @@ These results indicate that a substantial fraction of the predicted gene models 
 
 Approximately 5600 domain matches had E-values below 1e-5, indicating a large number of highly confident annotations. The presence of well-characterized domains such as HSP70, lipoxygenases, and glucan synthases further supports the biological validity of the predicted gene models.
 
+## Differential expression analysis (DESeq2)
+
+Differential expression analysis was performed using DESeq2 on RNA-seq data from control and heat-treated samples.
+After filtering low-count genes, 669 genes were included in the analysis.
+
+Results:
+Significant genes (padj < 0.05): 220
+This corresponds to roughly one third of the analyzed genes showing differential expression.
+Several genes showed strong changes in expression, with log2 fold changes above ±3, indicating a clear transcriptional response to heat stress.
+
+These results are consistent with expectations, as heat stress is known to induce major changes in gene expression.
 
