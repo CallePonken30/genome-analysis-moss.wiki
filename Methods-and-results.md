@@ -80,6 +80,18 @@ This is only chromosome 3, not a full genome, so most conserved genes are simply
 
 So the low BUSCO score reflects that the assembly is partial, not that it is low quality.
 
+## Structural annotation (AUGUSTUS)
+
+Structural annotation was first attempted using BRAKER, but this could not be completed due to a missing GeneMark license on UPPMAX.
+Instead, AUGUSTUS was used to perform ab initio gene prediction on the polished chromosome 3 assembly using the Arabidopsis model.
+
+Results:
+Predicted genes: ~2700
+
+This is a reasonable number for a single chromosome. However, the prediction is based only on sequence information and not RNA-seq evidence.
+
+So the annotation gives a good approximation of gene content, but the accuracy is likely lower than a full BRAKER-based annotation.
+
 
 
 
