@@ -55,6 +55,6 @@ I attempted to run BRAKER for structural annotation using RNA-seq data as eviden
 
 ### 2026-04-21
 
-After confirming this with the course staff, I switched approach and instead used AUGUSTUS for ab initio gene prediction. I ran AUGUSTUS on the polished chromosome 3 assembly and successfully generated a GFF file with predicted gene models.
+After confirming this with the TA (thank you for the help Rustem :)), I switched approach and instead used AUGUSTUS for ab initio gene prediction. I ran AUGUSTUS on the polished chromosome 3 assembly and successfully generated a GFF file with predicted gene models.
 
 The run completed without issues and resulted in around 2700 predicted genes.
