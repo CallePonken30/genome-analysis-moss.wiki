@@ -58,3 +58,10 @@ I attempted to run BRAKER for structural annotation using RNA-seq data as eviden
 After confirming this with the TA (thank you for the help Rustem :)), I switched approach and instead used AUGUSTUS for ab initio gene prediction. I ran AUGUSTUS on the polished chromosome 3 assembly and successfully generated a GFF file with predicted gene models.
 
 The run completed without issues and resulted in around 2700 predicted genes.
+
+### 2026-04-22
+
+Today I worked on functional annotation. Since InterProScan was not available on UPPMAX, I used HMMER with the Pfam database instead.
+To be able to run HMMER, I first ran AUGUSTUS again with protein output enabled (unlike the initial run which only produced gene models). I then extracted the predicted protein sequences and used them as input for hmmscan.
+
+The analysis identified over 11,000 domain matches, with around 64% of the proteins containing at least one conserved domain. The most common domains were LRR, PPR, and WD40, which are typical for plant-related genomes.
