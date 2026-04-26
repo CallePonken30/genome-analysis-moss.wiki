@@ -177,3 +177,24 @@ Several stress-related genes were found among the significant annotated genes, i
 This makes biological sense because heat stress can cause protein misfolding and oxidative stress. The upregulation of heat shock proteins and chaperones suggests that the cells activate protein protection and refolding mechanisms. The presence of peroxidases also suggests a response to oxidative damage, which is often connected to heat stress.
 
 Overall, the combined DESeq2 and eggNOG results support a clear heat stress response on chromosome 3, involving protein folding, oxidative stress defense and regulation of gene expression.
+
+## Important differentially expressed genes (heat stress response)
+
+| Category | Gene IDs | Function | Biological relevance |
+|----------|---------|----------|----------------------|
+| **HSP70 (heat shock proteins)** | g608, g609, g947, g948, g3008, g3044 | Protein folding and stabilization | Prevents protein misfolding during heat stress |
+| **HSP20 (small heat shock proteins)** | g1702, g2707 | Protein protection | Stabilizes proteins under stress conditions |
+| **HSP60 / chaperonin** | g76 | Protein folding machinery | Assists folding of newly synthesized and damaged proteins |
+| **DnaJ (HSP40 co-chaperones)** | g173, g1324, g1327, g2130, g2733 | Co-chaperone regulation | Regulates HSP70 activity and protein quality control |
+| **BAG family protein** | g562 | Chaperone regulator | Controls HSP-mediated stress response |
+| **Peroxidases** | g366, g2014 | ROS detoxification | Removes oxidative damage caused by heat stress |
+| **Universal stress protein** | g1449 | General stress response | Helps cells adapt to environmental stress |
+| **Receptor-like kinase (lectin domain)** | g2465 | Signal transduction | Detects stress signals and activates responses |
+| **Protein kinases / transcription factors** | multiple | Gene regulation | Controls expression of stress-response genes |
+
+---
+
+### Interpretation
+
+The table shows a clear enrichment of genes involved in protein folding, stress protection, and oxidative stress response.  
+This strongly supports that the observed differential expression is driven by a biological heat stress response.
