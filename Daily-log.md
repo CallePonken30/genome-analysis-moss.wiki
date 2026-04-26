@@ -71,3 +71,16 @@ The analysis identified over 11,000 domain matches, with around 64% of the prote
 I performed differential expression analysis using DESeq2. After counting reads with featureCounts, I compared control and heat-treated samples.
 
 A total of 669 genes were analyzed after filtering, and 220 genes were found to be significantly differentially expressed. Several genes showed strong up- and downregulation, indicating a clear response to heat stress.
+
+### 2026-04-24
+
+Today I reran BRAKER after fixing the earlier issues with the species name and existing files. The previous run had stopped because of conflicts in the Augustus config directory, so I cleaned that up and used a new species name. This time the run completed successfully without errors.
+
+The output looks good – I got around 3400 genes and ~4000 transcripts, which is slightly higher than with AUGUSTUS. The gene structures also look more realistic, since BRAKER uses RNA-seq data. Overall, this step improved the quality of the annotation a lot.
+
+### 2026-04-25
+
+AUGUSTUS. The read assignment improved quite a bit (around 6–7% compared to ~3% before), which suggests that the new gene models fit the RNA data better.
+
+I then ran DESeq2 again using the updated counts, which completed quickly and produced the expected output files.
+At the same time, I started the eggNOG functional annotation using the BRAKER protein sequences. This step is still running, but so far everything looks normal.
