@@ -80,17 +80,26 @@ This is only chromosome 3, not a full genome, so most conserved genes are simply
 
 So the low BUSCO score reflects that the assembly is partial, not that it is low quality.
 
-## Structural annotation (AUGUSTUS)
+## Structural annotation (AUGUSTUS vs BRAKER)
 
-Structural annotation was first attempted using BRAKER, but this could not be completed due to a missing GeneMark license on UPPMAX.
-Instead, AUGUSTUS was used to perform ab initio gene prediction on the polished chromosome 3 assembly using the Arabidopsis model.
+Structural annotation was first attempted using BRAKER, but earlier issues related to GeneMark configuration prevented a successful run. As an alternative, AUGUSTUS was initially used to perform ab initio gene prediction on the polished chromosome 3 assembly using the Arabidopsis thaliana model.
 
-Results:
+AUGUSTUS results:
 Predicted genes: ~2700
 
-This is a reasonable number for a single chromosome. However, the prediction is based only on sequence information and not RNA-seq evidence.
+This is a reasonable number for a single chromosome. However, since AUGUSTUS relies only on sequence information, it does not incorporate RNA-seq evidence. This means that exon–intron structures and gene boundaries are more uncertain, and some predicted genes may not reflect true transcriptional units.
 
-So the annotation gives a good approximation of gene content, but the accuracy is likely lower than a full BRAKER-based annotation.
+After resolving the configuration issues, BRAKER3 was successfully run using RNA-seq data as extrinsic evidence. This allowed gene prediction to be guided by actual transcriptional signals.
+
+BRAKER results:
+Predicted genes: ~3400
+Predicted transcripts: ~4000
+
+Compared to AUGUSTUS, BRAKER produced slightly more genes and a higher number of transcripts, reflecting alternative splicing and more detailed gene structures. Importantly, BRAKER predictions include exon–intron boundaries supported by RNA-seq alignments, which improves biological accuracy.
+
+A clear difference between the methods was also observed during read assignment. Using AUGUSTUS annotation, only ~3% of RNA-seq reads could be assigned to genes, whereas BRAKER annotation increased this to ~6–7%. This indicates that BRAKER gene models better match the actual transcriptional landscape.
+
+Overall, BRAKER provides a more reliable and biologically relevant annotation compared to AUGUSTUS.
 
 ## Functional annotation (HMMER)
 
@@ -106,13 +115,15 @@ Approximately 5600 domain matches had E-values below 1e-5, indicating a large nu
 
 ## Differential expression analysis (DESeq2)
 
-Differential expression analysis was performed using DESeq2 on RNA-seq data from control and heat-treated samples.
+Differential expression analysis was performed using DESeq2 on RNA-seq data from control and heat-treated samples. Gene counts were generated using featureCounts based on BRAKER annotation.
 After filtering low-count genes, 669 genes were included in the analysis.
 
 Results:
 Significant genes (padj < 0.05): 220
-This corresponds to roughly one third of the analyzed genes showing differential expression.
-Several genes showed strong changes in expression, with log2 fold changes above ±3, indicating a clear transcriptional response to heat stress.
 
-These results are consistent with expectations, as heat stress is known to induce major changes in gene expression.
+This corresponds to roughly one third of the analyzed genes showing differential expression. Several genes showed strong changes in expression, with log2 fold changes above ±3, indicating a clear transcriptional response to heat stress.
+
+Using BRAKER-based annotation improved the quality of the expression analysis compared to AUGUSTUS, as more reads could be assigned to genes. This leads to more reliable quantification and increases confidence in the detected differentially expressed genes.
+
+Overall, the results are consistent with expectations, as heat stress is known to induce large-scale transcriptional changes, particularly in genes related to stress response, protein folding, and signaling.
 
