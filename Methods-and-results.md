@@ -113,17 +113,67 @@ These results indicate that a substantial fraction of the predicted gene models 
 
 Approximately 5600 domain matches had E-values below 1e-5, indicating a large number of highly confident annotations. The presence of well-characterized domains such as HSP70, lipoxygenases, and glucan synthases further supports the biological validity of the predicted gene models.
 
+## Functional annotation (eggNOG)
+
+Functional annotation was also performed using eggNOG-mapper on the protein sequences produced by BRAKER (`braker.aa`). This was done because BRAKER gave a better RNA-supported annotation than the earlier AUGUSTUS-only prediction.
+
+eggNOG results:
+
+- annotated protein hits: 2052
+- input protein set: ~4000 predicted proteins/transcripts
+- annotation file: `chr3_braker_functional.emapper.annotations`
+
+So around half of the predicted proteins could be functionally annotated. This is quite reasonable for a de novo genome project, since some predicted genes may be novel, fragmented, or simply missing good matches in databases.
+
+The most common functional categories included:
+
+- S: unknown function
+- O: post-translational modification / protein turnover / chaperones
+- L: replication, recombination and repair
+- T: signal transduction
+- K: transcription
+- J: translation
+
+The high number of unknown functions is expected, but the presence of categories like signal transduction, transcription and chaperones is interesting because these are relevant for stress responses.
+
+Some common functional descriptions included transposon-related proteins, protein kinases, transcription factors and retrotransposon proteins. This suggests that the chromosome contains both regulatory genes and repetitive/transposable elements, which is common in plant genomes.
+
 ## Differential expression analysis (DESeq2)
 
-Differential expression analysis was performed using DESeq2 on RNA-seq data from control and heat-treated samples. Gene counts were generated using featureCounts based on BRAKER annotation.
-After filtering low-count genes, 669 genes were included in the analysis.
+Differential expression analysis was performed using DESeq2 on RNA-seq data from control and heat-treated samples. Gene counts were generated using featureCounts based on the BRAKER annotation.
+
+Using BRAKER improved the read assignment compared to the earlier AUGUSTUS-based annotation. With AUGUSTUS, only about 3% of reads were assigned to genes, while the BRAKER annotation increased this to around 6–7%. This suggests that the RNA-supported BRAKER gene models fit the expression data better.
 
 Results:
-Significant genes (padj < 0.05): 220
 
-This corresponds to roughly one third of the analyzed genes showing differential expression. Several genes showed strong changes in expression, with log2 fold changes above ±3, indicating a clear transcriptional response to heat stress.
+- significant genes (padj < 0.05): 609
 
-Using BRAKER-based annotation improved the quality of the expression analysis compared to AUGUSTUS, as more reads could be assigned to genes. This leads to more reliable quantification and increases confidence in the detected differentially expressed genes.
+Several genes showed strong changes in expression, indicating a clear transcriptional response to heat treatment. Since the analysis is based only on chromosome 3, this is not the full heat stress response of the organism, but it still shows that many genes on this chromosome respond strongly to heat.
 
-Overall, the results are consistent with expectations, as heat stress is known to induce large-scale transcriptional changes, particularly in genes related to stress response, protein folding, and signaling.
+## Integration of DESeq2 and eggNOG
 
+To interpret the biological meaning of the differentially expressed genes, the significant DESeq2 genes were matched with the eggNOG annotations.
+
+At first the files did not match directly because DESeq2 used gene IDs like `g609`, while eggNOG used transcript IDs like `g609.t1`. After removing the transcript suffixes, the significant gene list could be matched with the eggNOG results.
+
+Results:
+
+- significant DE genes: 609
+- annotated significant transcript hits: 1103
+
+The number of annotated hits is higher than the number of genes because some genes have more than one transcript/protein hit.
+
+Several stress-related genes were found among the significant annotated genes, including:
+
+- HSP70 genes
+- HSP20 genes
+- HSP60/chaperonin genes
+- DnaJ molecular chaperones
+- BAG family chaperone regulator
+- peroxidases involved in oxidative stress response
+- universal stress protein
+- receptor-like kinases and protein kinases
+
+This makes biological sense because heat stress can cause protein misfolding and oxidative stress. The upregulation of heat shock proteins and chaperones suggests that the cells activate protein protection and refolding mechanisms. The presence of peroxidases also suggests a response to oxidative damage, which is often connected to heat stress.
+
+Overall, the combined DESeq2 and eggNOG results support a clear heat stress response on chromosome 3, involving protein folding, oxidative stress defense and regulation of gene expression.
