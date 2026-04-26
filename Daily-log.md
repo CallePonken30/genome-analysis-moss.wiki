@@ -84,3 +84,12 @@ AUGUSTUS. The read assignment improved quite a bit (around 6–7% compared to ~3
 
 I then ran DESeq2 again using the updated counts, which completed quickly and produced the expected output files.
 At the same time, I started the eggNOG functional annotation using the BRAKER protein sequences. This step is still running, but so far everything looks normal.
+
+### 2026-04-26
+
+The eggNOG run finished and worked without problems. It annotated about 2050 proteins, which seems reasonable.
+After that I checked the results and then linked them to the DESeq2 output. The IDs didn’t match at first (gene vs transcript IDs), so I fixed that by removing the .t1 part.
+
+Then I could match the datasets and got ~1100 annotated hits among the significant genes. From this I identified important genes, especially heat stress related ones like HSPs, chaperones and peroxidases.
+
+So this step made the results more interpretable, since I could connect expression changes to actual biological functions.
