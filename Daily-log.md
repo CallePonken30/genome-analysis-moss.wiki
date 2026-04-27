@@ -96,8 +96,9 @@ So this step made the results more interpretable, since I could connect expressi
 
 ### 2026-04-27
 
-I ran GetOrganelle to assemble the chloroplast genome from the Illumina reads.
+I tried to do some extra preprocessing (trimming the whole genome reads), but that didn’t really work out. The files became way too large and slow to handle, so I decided to skip that and just continue with the existing data instead.
 
-The pipeline performed read recruitment, extension, and then assembly using SPAdes with multiple k-mer sizes.
-The run finished without crashing and produced output files with two possible scaffold paths. However, the log showed that the assembly graph was complicated and could not be fully disentangled into a clean circular genome. Because of this, GetOrganelle instead exported scaffold-based results.
-Two scaffold sequences were generated, which likely represent alternative chloroplast structures (SSC flip-flop configurations).
+After that, I ran GetOrganelle. The pipeline did read recruitment, extension, and then assembly using SPAdes with multiple k-mer sizes. The run finished without crashing, which was good, and it produced output files. However, the log showed that the assembly graph was a bit complicated and couldn’t be fully resolved into a clean circular genome. Instead, it produced two possible scaffold paths.
+
+I then reran the analysis to see if I could improve the result, but the rerun ended up looking almost identical to the first one. The graph was still not fully resolved, and again two scaffold paths were produced.
+Both runs gave one scaffold per path, with the same length (~123,717 bp), so even though it’s not perfectly resolved, the result seems stable.
