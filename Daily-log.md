@@ -93,3 +93,11 @@ After that I checked the results and then linked them to the DESeq2 output. The 
 Then I could match the datasets and got ~1100 annotated hits among the significant genes. From this I identified important genes, especially heat stress related ones like HSPs, chaperones and peroxidases.
 
 So this step made the results more interpretable, since I could connect expression changes to actual biological functions.
+
+### 2026-04-27
+
+I ran GetOrganelle to assemble the chloroplast genome from the Illumina reads.
+
+The pipeline performed read recruitment, extension, and then assembly using SPAdes with multiple k-mer sizes.
+The run finished without crashing and produced output files with two possible scaffold paths. However, the log showed that the assembly graph was complicated and could not be fully disentangled into a clean circular genome. Because of this, GetOrganelle instead exported scaffold-based results.
+Two scaffold sequences were generated, which likely represent alternative chloroplast structures (SSC flip-flop configurations).
