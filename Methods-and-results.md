@@ -192,9 +192,17 @@ Overall, the combined DESeq2 and eggNOG results support a clear heat stress resp
 | **Receptor-like kinase (lectin domain)** | g2465 | Signal transduction | Detects stress signals and activates responses |
 | **Protein kinases / transcription factors** | multiple | Gene regulation | Controls expression of stress-response genes |
 
----
 
 ### Interpretation
 
 The table shows a clear enrichment of genes involved in protein folding, stress protection, and oxidative stress response.  
 This strongly supports that the observed differential expression is driven by a biological heat stress response.
+
+## Chloroplast assembly (GetOrganelle)
+
+Chloroplast genome assembly was performed using GetOrganelle on Illumina reads. The pipeline successfully extracted chloroplast-derived reads and assembled them using SPAdes.
+
+Both the initial run and the rerun produced two alternative scaffold paths, each representing a single scaffold of length 123,717 bp. These two paths likely correspond to alternative orientations of the small single-copy (SSC) region, a known feature in chloroplast genomes.
+
+Although the assembly was largely complete, GetOrganelle reported that the assembly graph was too complex to fully resolve into a circular genome. As a result, the final output consists of scaffold-based sequences rather than a single confirmed circular chloroplast genome.
+The fact that both runs produced identical sequence lengths and similar outputs indicates that the assembly is robust and near-complete, even if some structural ambiguity remains.
