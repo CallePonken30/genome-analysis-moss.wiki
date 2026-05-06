@@ -102,3 +102,25 @@ After that, I ran GetOrganelle. The pipeline did read recruitment, extension, an
 
 I then reran the analysis to see if I could improve the result, but the rerun ended up looking almost identical to the first one. The graph was still not fully resolved, and again two scaffold paths were produced.
 Both runs gave one scaffold per path, with the same length (~123,717 bp), so even though it’s not perfectly resolved, the result seems stable.
+
+### 2026-05-04
+
+I evaluated the chloroplast assembly using QUAST to check contiguity and completeness statistics. The assembly contained one contig with an N50 equal to the full assembly length and no ambiguous bases (0 Ns), which suggested a near-complete chloroplast genome assembly. The assembly did not appear circular, which was noted for later discussion.
+
+Later during the day I started mapping the original whole-genome Illumina reads back to the chloroplast assembly using Bowtie2 and SAMtools to investigate coverage depth across the genome.
+
+### 2026-05-05
+
+I continued the chloroplast analysis by finishing the coverage mapping and depth calculations. Bowtie2 was used to align the original Illumina reads against the chloroplast assembly and coverage depth was calculated using samtools depth. The average coverage was very high (~15,000x), which is expected for chloroplast genomes because they are present in many copies per cell.
+
+I generated a coverage plot in R to visualize read depth across the chloroplast genome. Coverage was overall relatively uniform, although some variation was observed, possibly corresponding to repeat or inverted repeat regions.
+
+I also uploaded the chloroplast assembly to GeSeq/Chlorobox for annotation and generated an OGDRAW chloroplast genome map. The annotation identified CDS regions, rRNAs and tRNAs. Gene density was compared between the chloroplast assembly and chromosome 3 assembly, showing that the chloroplast genome had much higher gene density due to its compact structure and lower amount of repetitive DNA.
+
+### 2026-05-06
+
+I started the synteny analysis section of Paper II. Downloaded a related moss genome assembly (Ceratodon purpureus) from NCBI and uploaded the genomic FASTA file to UPPMAX. A new analysis directory (analyses/10_synteny) was created for the comparison.
+
+I wrote and submitted a SLURM batch script (code/21_synteny_chr3.sbatch) using minimap2 to compare the polished chromosome 3 assembly against the C. purpureus genome assembly. The output was stored as a .paf alignment file for downstream visualization.
+
+An R script was also included in the workflow to generate a synteny dotplot PDF showing alignment patterns between the assemblies. The purpose of the analysis was to investigate conserved syntenic blocks and overall structural similarity between the moss genomes.
