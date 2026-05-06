@@ -225,7 +225,7 @@ The annotation identified typical chloroplast genes such as photosystem genes (`
 
 The chloroplast genome structure was visualized using OGDRAW and showed the expected LSC, SSC and IR regions.
 
-![Chloroplast genome map](figures/GenAnaCalle_scaffold_1--1321-,1331%20,1337-,1331-,1333%20_OGDRAW.jpg)
+<img width="5000" height="5000" alt="GenAnaCalle_scaffold_1--1321-,1331 ,1337-,1331-,1333 _OGDRAW" src="https://github.com/user-attachments/assets/6514f6fd-3bdf-4852-99fe-bc3af23a94ec" />
 
 
 ## 3. Gene density comparison
@@ -256,7 +256,7 @@ Coverage across the chloroplast genome was very high, with an average coverage o
 
 Coverage was generally relatively uniform across the genome, although some regions showed slightly increased coverage, likely corresponding to the inverted repeat (IR) regions.
 
-![Coverage plot](../chloroplast_coverage/cp_coverage_plot.pdf)
+[cp_coverage_plot.pdf](https://github.com/user-attachments/files/27433510/cp_coverage_plot.pdf)
 
 
 ## 5. Reference-based comparison
