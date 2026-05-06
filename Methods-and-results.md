@@ -198,11 +198,76 @@ Overall, the combined DESeq2 and eggNOG results support a clear heat stress resp
 The table shows a clear enrichment of genes involved in protein folding, stress protection, and oxidative stress response.  
 This strongly supports that the observed differential expression is driven by a biological heat stress response.
 
-## Chloroplast assembly (GetOrganelle)
+# IV) Chloroplast genome
 
-Chloroplast genome assembly was performed using GetOrganelle on Illumina reads. The pipeline successfully extracted chloroplast-derived reads and assembled them using SPAdes.
+## 1. Chloroplast genome assembly
 
-Both the initial run and the rerun produced two alternative scaffold paths, each representing a single scaffold of length 123,717 bp. These two paths likely correspond to alternative orientations of the small single-copy (SSC) region, a known feature in chloroplast genomes.
+The chloroplast genome was assembled from the whole-genome Illumina reads using GetOrganelle. The final assembly consisted of one contig with a total length of 123,717 bp.
 
-Although the assembly was largely complete, GetOrganelle reported that the assembly graph was too complex to fully resolve into a circular genome. As a result, the final output consists of scaffold-based sequences rather than a single confirmed circular chloroplast genome.
-The fact that both runs produced identical sequence lengths and similar outputs indicates that the assembly is robust and near-complete, even if some structural ambiguity remains.
+QUAST was used to evaluate the assembly quality. The assembly had an N50 of 123,717 bp, no ambiguous bases (N’s) and a GC content of 28.27%.
+
+| Metric | Value |
+|---|---|
+| Number of contigs | 1 |
+| Total length | 123,717 bp |
+| N50 | 123,717 bp |
+| GC content | 28.27% |
+| N's per 100 kbp | 0 |
+
+Overall, the assembly looked highly complete since it consisted of one long contig with no ambiguous bases. Chloroplast genomes are expected to be circular, but circularization was not explicitly confirmed by the assembly output, so the sequence was treated as linear during annotation.
+
+
+## 2. Chloroplast genome annotation
+
+The chloroplast assembly was annotated using GeSeq (Chlorobox). The chloroplast land plant reference database was used together with Chloë, tRNAscan-SE and ARAGORN.
+
+The annotation identified typical chloroplast genes such as photosystem genes (`psa`, `psb`), ATP synthase genes (`atp`), RNA polymerase genes (`rpo`), ribosomal proteins and several tRNAs and rRNAs.
+
+The chloroplast genome structure was visualized using OGDRAW and showed the expected LSC, SSC and IR regions.
+
+![Chloroplast genome map](figures/GenAnaCalle_scaffold_1--1321-,1331%20,1337-,1331-,1333%20_OGDRAW.jpg)
+
+
+## 3. Gene density comparison
+
+Gene density was compared between the chloroplast genome and chromosome 3.
+
+The chloroplast genome contained 355 annotated gene features in 123,717 bp, corresponding to approximately 2869 genes/Mb.
+
+The chromosome 3 assembly contained 3447 predicted genes in approximately 16.93 Mb, corresponding to around 204 genes/Mb.
+
+The chloroplast genome therefore had a much higher gene density than chromosome 3. This is expected because chloroplast genomes are compact and contain much less non-coding and repetitive DNA than nuclear chromosomes.
+
+
+## 4. Coverage analysis
+
+The original whole-genome Illumina reads were mapped back to the chloroplast assembly using Bowtie2 (`code/20_chloroplast_coverage.sbatch`). SAMtools was then used to calculate coverage depth across the chloroplast genome.
+
+The overall alignment rate was 1.63%, which was expected since the reads came from the entire genome and not only the chloroplast.
+
+Coverage across the chloroplast genome was very high, with an average coverage of approximately 15,096x.
+
+| Metric | Value |
+|---|---|
+| Overall alignment rate | 1.63% |
+| Average coverage | ~15,096x |
+| Minimum coverage | 1053x |
+| Maximum coverage | 19,095x |
+
+Coverage was generally relatively uniform across the genome, although some regions showed slightly increased coverage, likely corresponding to the inverted repeat (IR) regions.
+
+![Coverage plot](../chloroplast_coverage/cp_coverage_plot.pdf)
+
+
+## 5. Reference-based comparison
+
+The chloroplast assembly was compared against publicly available chloroplast genomes using BLASTn.
+
+The top hit was the published *Niphotrichum japonicum* chloroplast genome (NC_085544.1), with 100% query coverage and 99.98% sequence identity.
+
+| Metric | Value |
+|---|---|
+| Query cover | 100% |
+| Percent identity | 99.98% |
+
+The results suggest that the assembly is highly complete and very similar to the published reference chloroplast genome. No major inversions, rearrangements or large missing regions were observed.
