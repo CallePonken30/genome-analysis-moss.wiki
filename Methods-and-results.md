@@ -198,9 +198,37 @@ Overall, the combined DESeq2 and eggNOG results support a clear heat stress resp
 The table shows a clear enrichment of genes involved in protein folding, stress protection, and oxidative stress response.  
 This strongly supports that the observed differential expression is driven by a biological heat stress response.
 
-# IV) Chloroplast genome
+# Additional analyses
 
-## 1. Chloroplast genome assembly
+## III) Plotting Synteny with a Related Genome
+
+### 1. Synteny analysis
+
+A synteny analysis was performed to compare the polished chromosome 3 assembly of *Niphotrichum japonicum* with the genome of the related moss *Ceratodon purpureus*. A publicly available genome assembly of *C. purpureus* was downloaded from NCBI and used as reference.
+
+The polished chromosome 3 assembly was aligned against the *C. purpureus* genome using minimap2 with the `asm10` preset, which is suitable for assembly-to-assembly alignments between related species. The alignments were visualized in R by plotting genomic positions from the *C. purpureus* genome against positions from the *N. japonicum* chromosome 3 assembly.
+
+The synteny plot showed several conserved alignment blocks between the genomes, although the alignments were fragmented and spread across multiple regions rather than forming one continuous diagonal line.
+
+This suggests that some genomic regions are conserved between the moss species, indicating shared evolutionary ancestry, while differences in alignment patterns suggest structural divergence and differences in genome organization.
+
+[chr3_vs_cpurpureus.pdf](https://github.com/user-attachments/files/27474705/chr3_vs_cpurpureus.pdf)
+
+
+
+### 2. Interpretation of synteny
+
+If two genomic regions share homologous genes but in different orders, they can still be considered partially syntenic because they likely originated from a common ancestral region. However, conserved gene order usually indicates stronger synteny. Rearrangements such as inversions or translocations may alter gene order over evolutionary time.
+
+Gene order is important because it provides information about chromosome organization and genome evolution in addition to sequence similarity. Conserved gene order between species strengthens evidence for shared ancestry and evolutionary conservation.
+
+If syntenic blocks are conserved between distantly related organisms, it suggests that these regions are evolutionarily important and have remained relatively stable over long evolutionary timescales.
+
+In this analysis, several conserved syntenic blocks were identified between the polished chromosome 3 assembly and the *Ceratodon purpureus* genome. The fragmented alignment pattern suggests partial conservation together with evolutionary divergence between the genomes.
+
+## IV) Chloroplast genome
+
+### 1. Chloroplast genome assembly
 
 The chloroplast genome was assembled from the whole-genome Illumina reads using GetOrganelle. The final assembly consisted of one contig with a total length of 123,717 bp.
 
@@ -217,7 +245,7 @@ QUAST was used to evaluate the assembly quality. The assembly had an N50 of 123,
 Overall, the assembly looked highly complete since it consisted of one long contig with no ambiguous bases. Chloroplast genomes are expected to be circular, but circularization was not explicitly confirmed by the assembly output, so the sequence was treated as linear during annotation.
 
 
-## 2. Chloroplast genome annotation
+### 2. Chloroplast genome annotation
 
 The chloroplast assembly was annotated using GeSeq (Chlorobox). The chloroplast land plant reference database was used together with Chloë, tRNAscan-SE and ARAGORN.
 
@@ -228,7 +256,7 @@ The chloroplast genome structure was visualized using OGDRAW and showed the expe
 <img width="5000" height="5000" alt="GenAnaCalle_scaffold_1--1321-,1331 ,1337-,1331-,1333 _OGDRAW" src="https://github.com/user-attachments/assets/6514f6fd-3bdf-4852-99fe-bc3af23a94ec" />
 
 
-## 3. Gene density comparison
+### 3. Gene density comparison
 
 Gene density was compared between the chloroplast genome and chromosome 3.
 
@@ -239,7 +267,7 @@ The chromosome 3 assembly contained 3447 predicted genes in approximately 16.93 
 The chloroplast genome therefore had a much higher gene density than chromosome 3. This is expected because chloroplast genomes are compact and contain much less non-coding and repetitive DNA than nuclear chromosomes.
 
 
-## 4. Coverage analysis
+### 4. Coverage analysis
 
 The original whole-genome Illumina reads were mapped back to the chloroplast assembly using Bowtie2 (`code/20_chloroplast_coverage.sbatch`). SAMtools was then used to calculate coverage depth across the chloroplast genome.
 
@@ -259,7 +287,7 @@ Coverage was generally relatively uniform across the genome, although some regio
 [cp_coverage_plot.pdf](https://github.com/user-attachments/files/27433510/cp_coverage_plot.pdf)
 
 
-## 5. Reference-based comparison
+### 5. Reference-based comparison
 
 The chloroplast assembly was compared against publicly available chloroplast genomes using BLASTn.
 
@@ -272,28 +300,3 @@ The top hit was the published *Niphotrichum japonicum* chloroplast genome (NC_08
 
 The results suggest that the assembly is highly complete and very similar to the published reference chloroplast genome. No major inversions, rearrangements or large missing regions were observed.
 
-# III) Plotting Synteny with a Related Genome
-
-## 1. Synteny analysis
-
-A synteny analysis was performed to compare the polished chromosome 3 assembly of *Niphotrichum japonicum* with the genome of the related moss *Ceratodon purpureus*. A publicly available genome assembly of *C. purpureus* was downloaded from NCBI and used as reference.
-
-The polished chromosome 3 assembly was aligned against the *C. purpureus* genome using minimap2 with the `asm10` preset, which is suitable for assembly-to-assembly alignments between related species. The alignments were visualized in R by plotting genomic positions from the *C. purpureus* genome against positions from the *N. japonicum* chromosome 3 assembly.
-
-The synteny plot showed several conserved alignment blocks between the genomes, although the alignments were fragmented and spread across multiple regions rather than forming one continuous diagonal line.
-
-This suggests that some genomic regions are conserved between the moss species, indicating shared evolutionary ancestry, while differences in alignment patterns suggest structural divergence and differences in genome organization.
-
-[chr3_vs_cpurpureus.pdf](https://github.com/user-attachments/files/27474705/chr3_vs_cpurpureus.pdf)
-
-
-
-## 2. Interpretation of synteny
-
-If two genomic regions share homologous genes but in different orders, they can still be considered partially syntenic because they likely originated from a common ancestral region. However, conserved gene order usually indicates stronger synteny. Rearrangements such as inversions or translocations may alter gene order over evolutionary time.
-
-Gene order is important because it provides information about chromosome organization and genome evolution in addition to sequence similarity. Conserved gene order between species strengthens evidence for shared ancestry and evolutionary conservation.
-
-If syntenic blocks are conserved between distantly related organisms, it suggests that these regions are evolutionarily important and have remained relatively stable over long evolutionary timescales.
-
-In this analysis, several conserved syntenic blocks were identified between the polished chromosome 3 assembly and the *Ceratodon purpureus* genome. The fragmented alignment pattern suggests partial conservation together with evolutionary divergence between the genomes.
