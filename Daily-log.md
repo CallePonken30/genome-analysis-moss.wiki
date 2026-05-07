@@ -125,7 +125,7 @@ I wrote and submitted a SLURM batch script (code/21_synteny_chr3.sbatch) using m
 
 An R script was also included in the workflow to generate a synteny dotplot PDF showing alignment patterns between the assemblies. The purpose of the analysis was to investigate conserved syntenic blocks and overall structural similarity between the moss genomes.
 
-### 2026-05-06
+### 2026-05-07
 
 Continued the synteny analysis for Paper II. The minimap2 alignment between the polished chromosome 3 assembly and the *Ceratodon purpureus* genome finished successfully and generated a `.paf` alignment file.
 
