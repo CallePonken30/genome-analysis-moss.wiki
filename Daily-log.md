@@ -124,3 +124,11 @@ I started the synteny analysis section of Paper II. Downloaded a related moss ge
 I wrote and submitted a SLURM batch script (code/21_synteny_chr3.sbatch) using minimap2 to compare the polished chromosome 3 assembly against the C. purpureus genome assembly. The output was stored as a .paf alignment file for downstream visualization.
 
 An R script was also included in the workflow to generate a synteny dotplot PDF showing alignment patterns between the assemblies. The purpose of the analysis was to investigate conserved syntenic blocks and overall structural similarity between the moss genomes.
+
+### 2026-05-06
+
+Continued the synteny analysis for Paper II. The minimap2 alignment between the polished chromosome 3 assembly and the *Ceratodon purpureus* genome finished successfully and generated a `.paf` alignment file.
+
+An R script was used to create a synteny dotplot PDF visualizing the alignments between the genomes. The plot showed several conserved alignment blocks, although the alignments were fragmented and distributed across multiple regions instead of forming one continuous diagonal line.
+
+The results suggest partial conservation between the moss genomes together with structural divergence and differences in genome organization. The synteny section and interpretation text for the report were also started.
