@@ -271,3 +271,29 @@ The top hit was the published *Niphotrichum japonicum* chloroplast genome (NC_08
 | Percent identity | 99.98% |
 
 The results suggest that the assembly is highly complete and very similar to the published reference chloroplast genome. No major inversions, rearrangements or large missing regions were observed.
+
+# III) Plotting Synteny with a Related Genome
+
+## 1. Synteny analysis
+
+A synteny analysis was performed to compare the polished chromosome 3 assembly of *Niphotrichum japonicum* with the genome of the related moss *Ceratodon purpureus*. A publicly available genome assembly of *C. purpureus* was downloaded from NCBI and used as reference.
+
+The polished chromosome 3 assembly was aligned against the *C. purpureus* genome using minimap2 with the `asm10` preset, which is suitable for assembly-to-assembly alignments between related species. The alignments were visualized in R by plotting genomic positions from the *C. purpureus* genome against positions from the *N. japonicum* chromosome 3 assembly.
+
+The synteny plot showed several conserved alignment blocks between the genomes, although the alignments were fragmented and spread across multiple regions rather than forming one continuous diagonal line.
+
+This suggests that some genomic regions are conserved between the moss species, indicating shared evolutionary ancestry, while differences in alignment patterns suggest structural divergence and differences in genome organization.
+
+[chr3_vs_cpurpureus.pdf](https://github.com/user-attachments/files/27474705/chr3_vs_cpurpureus.pdf)
+
+
+
+## 2. Interpretation of synteny
+
+If two genomic regions share homologous genes but in different orders, they can still be considered partially syntenic because they likely originated from a common ancestral region. However, conserved gene order usually indicates stronger synteny. Rearrangements such as inversions or translocations may alter gene order over evolutionary time.
+
+Gene order is important because it provides information about chromosome organization and genome evolution in addition to sequence similarity. Conserved gene order between species strengthens evidence for shared ancestry and evolutionary conservation.
+
+If syntenic blocks are conserved between distantly related organisms, it suggests that these regions are evolutionarily important and have remained relatively stable over long evolutionary timescales.
+
+In this analysis, several conserved syntenic blocks were identified between the polished chromosome 3 assembly and the *Ceratodon purpureus* genome. The fragmented alignment pattern suggests partial conservation together with evolutionary divergence between the genomes.
