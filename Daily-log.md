@@ -132,3 +132,36 @@ Continued the synteny analysis for Paper II. The minimap2 alignment between the 
 An R script was used to create a synteny dotplot PDF visualizing the alignments between the genomes. The plot showed several conserved alignment blocks, although the alignments were fragmented and distributed across multiple regions instead of forming one continuous diagonal line.
 
 The results suggest partial conservation between the moss genomes together with structural divergence and differences in genome organization. The synteny section and interpretation text for the report were also started.
+
+
+### 2026-05-11
+
+I continued improving the structural and functional annotation workflow for the chromosome 3 assembly by adding repeat masking before RNA mapping and gene prediction.
+
+First, RepeatMasker was run on the polished chromosome 3 assembly to generate a soft-masked genome assembly (`polished_chr3.fasta.masked`). The purpose was to reduce the influence of repetitive regions during downstream gene prediction.
+
+After repeat masking, a new HISAT2 index was generated from the masked assembly. All RNA-seq samples (control and heat-treated replicates) were then remapped against the masked genome using HISAT2, followed by sorting and indexing with SAMtools. The individual BAM files were merged into a combined RNA alignment file for annotation.
+
+BRAKER3 was rerun using the masked genome assembly together with the masked RNA-seq alignments. The annotation completed successfully and produced improved RNA-supported gene predictions. The final masked BRAKER annotation predicted:
+
+- 3388 genes
+- 3945 transcripts/protein sequences
+
+The results were compared with the earlier unmasked BRAKER run:
+
+- Unmasked BRAKER proteins: 3989
+- Masked BRAKER proteins: 3945
+
+The relatively small difference suggested that the original annotation was already fairly stable, while repeat masking likely removed some repeat-associated or low-confidence predictions.
+
+Functional annotation was then rerun using eggNOG-mapper on the masked BRAKER protein sequences. The masked annotation produced:
+
+- 2062 annotated protein hits
+
+compared to:
+
+- 2052 annotated hits from the unmasked annotation
+
+This slight increase in successful functional annotations suggested that repeat masking improved the biological specificity of the predicted protein set.
+
+The masked BRAKER and masked eggNOG results were kept as the final annotation workflow for the project.
