@@ -198,6 +198,13 @@ Overall, the combined DESeq2 and eggNOG results support a clear heat stress resp
 The table shows a clear enrichment of genes involved in protein folding, stress protection, and oxidative stress response.  
 This strongly supports that the observed differential expression is driven by a biological heat stress response.
 
+
+## Repeat masking and RNA remapping
+
+After the first BRAKER run, the polished chromosome 3 assembly was soft-masked with RepeatMasker to reduce the influence of repetitive regions during gene prediction. RNA-seq reads were then remapped to the masked genome using HISAT2. The resulting sorted BAM files were used as extrinsic RNA evidence for a final BRAKER3 run with the `--softmasking` option.
+
+The masked BRAKER annotation predicted 3388 genes and 3945 transcripts/protein sequences. This was very similar to the unmasked BRAKER run, which predicted 3989 proteins, suggesting that the annotation was relatively stable. However, the masked run was kept as the final structural annotation because it follows the more appropriate eukaryotic annotation workflow.
+
 # Additional analyses
 
 ## III) Plotting Synteny with a Related Genome
