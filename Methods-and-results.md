@@ -1,27 +1,35 @@
 ## Here I will write my methods and results
 
-# Methods & Results
+# 1. Data preprocessing and quality control
 
-## Quality control (FastQC)
+## 1.1 Sequencing data
 
-FastQC was used to check the quality of the Illumina reads before and after trimming.  
-The raw dataset contained about 21 million reads, with lengths between 30–150 bp and a GC content of ~41%.
+Chromosome 3 Illumina paired-end reads were used for preprocessing, assembly polishing and later downstream analyses. The raw dataset contained 20,979,851 reads for both R1 and R2, with a GC content of 41%.
 
-After trimming, the number of reads dropped slightly to around 19.9 million, and the shortest reads (<50 bp) were removed. GC content stayed basically the same.
+After trimming with Trimmomatic, 19,912,710 paired reads remained. The GC content stayed the same after trimming, which suggests that the trimming mainly removed low-quality bases and short reads without changing the overall sequence composition.
 
-So nothing weird here. Just a small cleanup step, which is what we want.
+| Dataset | Reads before trimming | Reads after trimming | GC content |
+|---|---:|---:|---:|
+| Chr3 Illumina R1 | 20,979,851 | 19,912,710 | 41% |
+| Chr3 Illumina R2 | 20,979,851 | 19,912,710 | 41% |
 
+## 1.2 Quality control and trimming
 
+FastQC was used to check the quality of the raw and trimmed Illumina reads, and the results were summarized using MultiQC. Trimmomatic was then used to trim low-quality bases and remove short reads before downstream analyses.
 
-## Trimming and filtering (Trimmomatic)
-
-Trimmomatic was used to remove low-quality bases and short reads.
-
-You can see from the FastQC comparison that mainly short reads and probably some low-quality ends were removed. The drop in total reads (~1 million) is not huge, so the input data was already pretty good.
-
-Overall, trimming improved read quality without losing too much data.
+Overall, the read quality looked good both before and after trimming. Around one million reads were removed during trimming, which is not a very large reduction considering the size of the dataset. The GC-content distribution also stayed very similar after trimming (Figure 1), suggesting that the preprocessing step did not introduce any major bias into the data.
 
 
+<img width="2400" height="1500" alt="illumina_raw_vs_trimmed_quality" src="https://github.com/user-attachments/assets/4f969905-885b-468b-86fe-1cf74702f31b" />
+
+**Figure 1.** Mean per-base sequence quality of chromosome 3 Illumina reads before and after trimming. 
+
+<img width="2400" height="1500" alt="illumina_raw_vs_trimmed_gc_content" src="https://github.com/user-attachments/assets/871d92a0-cb5f-4ce2-9a1e-2d9f54622110" />
+
+**Figure 2.** GC-content distribution of chromosome 3 Illumina reads before and after trimming. The distributions remain highly similar after trimming, indicating that the overall sequence composition was preserved.
+
+
+**Figure 2.** GC-content distribution of chromosome 3 Illumina reads before and after trimming. The raw and trimmed read distributions overlap almost completely, showing that trimming removed low-quality regions without noticeably changing the overall nucleotide composition of the dataset.
 
 ## Genome assembly (Flye)
 
