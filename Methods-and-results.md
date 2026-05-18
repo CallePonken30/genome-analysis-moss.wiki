@@ -101,6 +101,41 @@ The annotated proteins were then grouped into eggNOG COG categories. The largest
 
  7.** Main eggNOG COG categories among functionally annotated BRAKER-predicted proteins. Several common categories were related to regulation, protein turnover and basic cellular processes.
 
+# 4. Differential expression analysis
+
+## 4.1 RNA-seq mapping and DESeq2 analysis
+
+RNA-seq reads from control and heat-treated samples were mapped against the polished chromosome 3 assembly using HISAT2. Differential expression analysis was then performed using DESeq2 in order to identify genes responding to heat stress.
+
+The PCA analysis showed a clear separation between control and heat-treated samples (Figure 8). PC1 explained 69% of the variance, while PC2 explained 19% of the variance. The clustering pattern suggests that the heat treatment had a strong effect on gene expression and that the biological replicates were relatively consistent within each condition.
+
+[PCA_chr3.pdf](https://github.com/user-attachments/files/27953192/PCA_chr3.pdf)
+
+**Figure 8.** PCA plot of RNA-seq samples mapped to chromosome 3. Control and heat-treated samples separate clearly along PC1, indicating strong transcriptional differences between the conditions.
+
+## 4.2 Differentially expressed genes during heat stress
+
+Differential expression analysis identified a large number of significantly regulated genes under heat treatment. In total, 267 genes were significantly upregulated and 293 genes were significantly downregulated (Figure 9).
+
+| Differential expression result | Number of genes |
+|---|---:|
+| Upregulated genes | 267 |
+| Downregulated genes | 293 |
+| Total significant genes | 560 |
+
+<img width="1800" height="1500" alt="significant_de_genes" src="https://github.com/user-attachments/assets/4fd8e7f7-411f-40ca-921f-66c0e2a7ae55" />
+
+**Figure 9.** Number of significantly upregulated and downregulated genes identified by DESeq2 analysis under heat treatment.
+
+The volcano plot showed that many genes had both large fold changes and strong statistical significance during heat stress (Figure 10). Several genes associated with stress responses and signaling were among the most strongly upregulated genes, including BAG-domain proteins, CDPK-related genes and SERK-related genes.
+
+<img width="2700" height="1800" alt="06_volcano_heat_response" src="https://github.com/user-attachments/assets/28cee24a-1505-44f1-8e08-7677438d0748" />
+
+**Figure 10.** Volcano plot showing differential gene expression during heat treatment. Significantly regulated genes are highlighted in turquoise, while non-significant genes are shown in red. Dashed lines indicate significance and fold-change thresholds.
+
+Several highly differentially expressed genes showed strong positive log2 fold changes under heat treatment, suggesting activation of stress-response pathways. Many of the strongest upregulated genes were associated with signaling, protein folding, stress protection and cellular regulation, which is consistent with expected plant heat-stress responses.
+
+
 ## Assembly polishing (Pilon)
 
 The assembly was polished using Pilon with Illumina reads mapped back to the genome.
