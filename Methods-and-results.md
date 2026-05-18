@@ -69,7 +69,37 @@ At first this looks like a very low completeness score. However, this is expecte
 
 **Figure 5.** BUSCO completeness of the polished chromosome 3 assembly using the embryophyta_odb10 dataset. The low complete BUSCO value is expected because only chromosome 3 was assembled, not the full genome.
 
+## 3. Structural and functional annotation
 
+### 3.1 Gene prediction and repeat masking
+
+Gene prediction was first attempted using AUGUSTUS, and later improved using BRAKER3 with RNA-seq evidence. Before the final BRAKER3 run, the polished chromosome 3 assembly was soft-masked with RepeatMasker. This was done to reduce the effect of repetitive regions during gene prediction.
+
+RepeatMasker only masked a small part of the assembly. In total, 188,852 bp were masked, corresponding to 1.12% of chromosome 3. No interspersed repeats were detected.
+
+| RepeatMasker metric | Value |
+|---|---:|
+| Bases masked | 188,852 bp |
+| Percentage masked | 1.12% |
+| Total interspersed repeats | 0 bp |
+| Interspersed repeats (%) | 0.00% |
+
+The final repeat-masked BRAKER3 annotation predicted 3388 genes and 3945 transcripts/protein sequences. Since the results were similar to the earlier unmasked BRAKER run, the annotation seemed relatively stable. However, the repeat-masked version was kept as the final workflow because it is more appropriate for eukaryotic gene prediction.
+
+### 3.2 Functional annotation with eggNOG
+
+Functional annotation was performed using eggNOG-mapper on the protein sequences predicted by the final BRAKER3 annotation. Of the 3945 predicted proteins, 1901 received a functional annotation, while 2044 had no clear annotation.
+
+<img width="2100" height="1500" alt="annotation_status_summary" src="https://github.com/user-attachments/assets/9fa8ce87-2a04-43c1-93e0-ac779cccf291" />
+
+**Figure 6.** Functional annotation status of BRAKER-predicted proteins. Around half of the predicted proteins received an eggNOG annotation, while the remaining proteins had no clear functional annotation.
+
+The annotated proteins were then grouped into eggNOG COG categories. The largest category was proteins with unknown function, which is common in de novo genome annotation. Other common categories included protein turnover/chaperones, signal transduction, replication/repair, transcription and translation.
+
+<img width="2400" height="1500" alt="image" src="https://github.com/user-attachments/assets/c646d6a4-c50b-4165-807b-d81702740f8a" />
+<img width="2700" height="1800" alt="09_eggnog_COG_categories" src="https://github.com/user-attachments/assets/3d68323f-bc01-46e8-b9d1-958d5a92d688" />
+
+ 7.** Main eggNOG COG categories among functionally annotated BRAKER-predicted proteins. Several common categories were related to regulation, protein turnover and basic cellular processes.
 
 ## Assembly polishing (Pilon)
 
