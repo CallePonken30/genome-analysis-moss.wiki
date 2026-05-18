@@ -29,8 +29,6 @@ Overall, the read quality looked good both before and after trimming. Around one
 **Figure 2.** GC-content distribution of chromosome 3 Illumina reads before and after trimming. The distributions remain highly similar after trimming, indicating that the overall sequence composition was preserved.
 
 
-**Figure 2.** GC-content distribution of chromosome 3 Illumina reads before and after trimming. The raw and trimmed read distributions overlap almost completely, showing that trimming removed low-quality regions without noticeably changing the overall nucleotide composition of the dataset.
-
 ## Genome assembly (Flye)
 
 Genome assembly was performed using Flye on Nanopore long reads.
