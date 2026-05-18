@@ -320,6 +320,7 @@ This suggests that some genomic regions are conserved between the moss species, 
 
 [chr3_vs_cpurpureus.pdf](https://github.com/user-attachments/files/27474705/chr3_vs_cpurpureus.pdf)
 
+<img width="2400" height="1800" alt="chr3_vs_cpurpureus_dotplot" src="https://github.com/user-attachments/assets/a3511206-4405-4263-a85c-e4dd3f172b75" />
 
 
 ### 2. Interpretation of synteny
@@ -371,6 +372,8 @@ The chloroplast genome contained 355 annotated gene features in 123,717 bp, corr
 The chromosome 3 assembly contained 3447 predicted genes in approximately 16.93 Mb, corresponding to around 204 genes/Mb.
 
 The chloroplast genome therefore had a much higher gene density than chromosome 3. This is expected because chloroplast genomes are compact and contain much less non-coding and repetitive DNA than nuclear chromosomes.
+
+<img width="2100" height="1500" alt="gene_density_comparison" src="https://github.com/user-attachments/assets/5f8fab8d-6f98-4e4c-9b76-a1f39ff6a60e" />
 
 
 ### 4. Coverage analysis
