@@ -29,18 +29,46 @@ Overall, the read quality looked good both before and after trimming. Around one
 **Figure 2.** GC-content distribution of chromosome 3 Illumina reads before and after trimming. The distributions remain highly similar after trimming, indicating that the overall sequence composition was preserved.
 
 
-## Genome assembly (Flye)
+# 2. Chromosome 3 assembly and polishing
 
-Genome assembly was performed using Flye on Nanopore long reads.
+## 2.1 Assembly with Flye
 
-The final assembly:
-- 48 contigs
-- total size ~16.9 Mb
-- **N50 ~2.1 Mb**
-- largest contig ~3.6 Mb
-- mean coverage ~578×
+Chromosome 3 was assembled from Nanopore long reads using Flye. Long reads were used because they are better suited for de novo assembly and can span longer genomic regions than short Illumina reads.
 
-So overall, pretty solid for a chromosome-level subset. Not fully contiguous, but that’s expected.
+The assembly resulted in 48 contigs with a total length of about 16.9 Mb. The largest contig was around 3.6 Mb and the N50 was about 2.1 Mb, which suggests that the assembly was fairly continuous, although not completely assembled into one chromosome.
+
+<img width="923" height="726" alt="Flye_Graph" src="https://github.com/user-attachments/assets/a185d08e-09fb-4699-8daf-f502d83b7046" />
+
+**Figure 3.** Flye assembly graph of the chromosome 3 Nanopore assembly. The graph contains several connected components and branching structures, indicating repetitive regions and unresolved connections within the assembly.
+
+## 2.2 Assembly polishing with Pilon
+
+The chromosome 3 assembly was polished using Pilon with Illumina reads mapped back to the assembly. The purpose of this step was to improve base-level accuracy, since Illumina reads have lower error rates than Nanopore reads.
+
+After polishing, the number of contigs stayed the same, which is expected because polishing mainly corrects sequence errors rather than changing the overall assembly structure. The total length increased slightly from 16,904,946 bp to 16,927,962 bp, and the N50 increased slightly from 2,097,893 bp to 2,101,818 bp.
+
+| Assembly metric | Before polishing | After polishing |
+|---|---:|---:|
+| Number of contigs | 48 | 48 |
+| Number of contigs ≥10 kb | 40 | 41 |
+| Total length | 16,904,946 bp | 16,927,962 bp |
+| N50 | 2,097,893 bp | 2,101,818 bp |
+| GC content | 42.04% | 41.86% |
+
+<img width="3000" height="1800" alt="quast_polishing_summary" src="https://github.com/user-attachments/assets/d300e1a0-af33-4bfe-93cd-c3a362ddf076" />
+
+**Figure 4.** QUAST comparison of the chromosome 3 assembly before and after Pilon polishing. The number of contigs stayed the same, while N50 and total length increased slightly after polishing.
+
+## 2.3 Assembly completeness with BUSCO
+
+BUSCO was used to estimate completeness of the polished chromosome 3 assembly using the embryophyta_odb10 dataset. The result showed 9.4% complete BUSCOs, 0.4% fragmented BUSCOs and 90.1% missing BUSCOs.
+
+At first this looks like a very low completeness score. However, this is expected because the analysis was only performed on chromosome 3, while BUSCO compares against genes expected across a more complete plant genome. Therefore, many BUSCO genes are missing simply because they are located on other chromosomes and not included in this assembly.
+
+<img width="2100" height="1500" alt="busco_chr3_summary" src="https://github.com/user-attachments/assets/6685aedc-8955-4932-b27c-224ddbf53275" />
+
+**Figure 5.** BUSCO completeness of the polished chromosome 3 assembly using the embryophyta_odb10 dataset. The low complete BUSCO value is expected because only chromosome 3 was assembled, not the full genome.
+
 
 
 ## Assembly polishing (Pilon)
