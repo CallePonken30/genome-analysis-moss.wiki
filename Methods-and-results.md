@@ -109,7 +109,7 @@ RNA-seq reads from control and heat-treated samples were mapped against the poli
 
 The PCA analysis showed a clear separation between control and heat-treated samples (Figure 8). PC1 explained 69% of the variance, while PC2 explained 19% of the variance. The clustering pattern suggests that the heat treatment had a strong effect on gene expression and that the biological replicates were relatively consistent within each condition.
 
-[PCA_chr3.pdf](https://github.com/user-attachments/files/27953192/PCA_chr3.pdf)
+<img width="866" height="502" alt="Pca" src="https://github.com/user-attachments/assets/bcd42bcf-f228-4dc6-84f5-06ce2f6a2db8" />
 
 **Figure 8.** PCA plot of RNA-seq samples mapped to chromosome 3. Control and heat-treated samples separate clearly along PC1, indicating strong transcriptional differences between the conditions.
 
