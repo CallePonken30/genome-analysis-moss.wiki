@@ -69,9 +69,9 @@ At first this looks like a very low completeness score. However, this is expecte
 
 **Figure 5.** BUSCO completeness of the polished chromosome 3 assembly using the embryophyta_odb10 dataset. The low complete BUSCO value is expected because only chromosome 3 was assembled, not the full genome.
 
-## 3. Structural and functional annotation
+# 3. Structural and functional annotation
 
-### 3.1 Gene prediction and repeat masking
+## 3.1 Gene prediction and repeat masking
 
 Gene prediction was first attempted using AUGUSTUS, and later improved using BRAKER3 with RNA-seq evidence. Before the final BRAKER3 run, the polished chromosome 3 assembly was soft-masked with RepeatMasker. This was done to reduce the effect of repetitive regions during gene prediction.
 
@@ -86,7 +86,7 @@ RepeatMasker only masked a small part of the assembly. In total, 188,852 bp were
 
 The final repeat-masked BRAKER3 annotation predicted 3388 genes and 3945 transcripts/protein sequences. Since the results were similar to the earlier unmasked BRAKER run, the annotation seemed relatively stable. However, the repeat-masked version was kept as the final workflow because it is more appropriate for eukaryotic gene prediction.
 
-### 3.2 Functional annotation with eggNOG
+## 3.2 Functional annotation with eggNOG
 
 Functional annotation was performed using eggNOG-mapper on the protein sequences predicted by the final BRAKER3 annotation. Of the 3945 predicted proteins, 1901 received a functional annotation, while 2044 had no clear annotation.
 
@@ -136,120 +136,7 @@ The volcano plot showed that many genes had both large fold changes and strong s
 Several highly differentially expressed genes showed strong positive log2 fold changes under heat treatment, suggesting activation of stress-response pathways. Many of the strongest upregulated genes were associated with signaling, protein folding, stress protection and cellular regulation, which is consistent with expected plant heat-stress responses.
 
 
-## Assembly polishing (Pilon)
-
-The assembly was polished using Pilon with Illumina reads mapped back to the genome.
-
-Coverage during polishing was high (~288×), which is good.
-
-A large number of corrections were made:
-- many SNPs
-- quite a lot of small insertions and deletions
-
-So polishing clearly did something. At the same time, the number of contigs and total size (~17 Mb) stayed basically the same, meaning only the sequence accuracy improved, not the structure.
-
-
-
-## Assembly quality evaluation (QUAST and BUSCO)
-
-### QUAST
-
-QUAST was used to compare the assembly before and after polishing.
-
-Results:
-- contigs: 48 → 48
-- total length: ~16.90 Mb → ~16.93 Mb
-- N50: ~2.097 Mb → ~2.102 Mb
-- GC: ~42% (stable)
-
-So small improvements.
-
-
-
-### BUSCO
-
-BUSCO was run using the *embryophyta_odb10* dataset.
-
-Results:
-- Complete: ~9.4%
-- Missing: ~90%
-
-At first this looks bad, but it actually makes sense.  
-This is only chromosome 3, not a full genome, so most conserved genes are simply not present in this dataset.
-
-So the low BUSCO score reflects that the assembly is partial, not that it is low quality.
-
-## Structural annotation (AUGUSTUS vs BRAKER)
-
-Structural annotation was first attempted using BRAKER, but earlier issues related to GeneMark configuration prevented a successful run. As an alternative, AUGUSTUS was initially used to perform ab initio gene prediction on the polished chromosome 3 assembly using the Arabidopsis thaliana model.
-
-AUGUSTUS results:
-Predicted genes: ~2700
-
-This is a reasonable number for a single chromosome. However, since AUGUSTUS relies only on sequence information, it does not incorporate RNA-seq evidence. This means that exon–intron structures and gene boundaries are more uncertain, and some predicted genes may not reflect true transcriptional units.
-
-After resolving the configuration issues, BRAKER3 was successfully run using RNA-seq data as extrinsic evidence. This allowed gene prediction to be guided by actual transcriptional signals.
-
-BRAKER results:
-Predicted genes: ~3400
-Predicted transcripts: ~4000
-
-Compared to AUGUSTUS, BRAKER produced slightly more genes and a higher number of transcripts, reflecting alternative splicing and more detailed gene structures. Importantly, BRAKER predictions include exon–intron boundaries supported by RNA-seq alignments, which improves biological accuracy.
-
-A clear difference between the methods was also observed during read assignment. Using AUGUSTUS annotation, only ~3% of RNA-seq reads could be assigned to genes, whereas BRAKER annotation increased this to ~6–7%. This indicates that BRAKER gene models better match the actual transcriptional landscape.
-
-Overall, BRAKER provides a more reliable and biologically relevant annotation compared to AUGUSTUS.
-
-## Functional annotation (HMMER)
-
-Functional annotation was performed using HMMER (hmmscan) against the Pfam database (version 35.0). InterProScan was not available on UPPMAX, so HMMER was used as an alternative to identify conserved protein domains.
-Gene prediction was first carried out using AUGUSTUS. In addition to the initial AUGUSTUS run that generated gene models (GFF), a second run was performed with protein output enabled in order to extract predicted protein sequences. These protein sequences were then used as input for the HMMER analysis.
-
-A total of ~11,800 domain matches were identified across the predicted protein set. Approximately 1699 out of 2653 proteins (~64%) contained at least one recognizable domain.
-
-The most common domains included leucine-rich repeats (LRR), pentatricopeptide repeats (PPR), WD40 repeats, and zinc-finger domains, which are associated with protein–protein interactions and gene regulation.
-These results indicate that a substantial fraction of the predicted gene models could be functionally annotated.
-
-Approximately 5600 domain matches had E-values below 1e-5, indicating a large number of highly confident annotations. The presence of well-characterized domains such as HSP70, lipoxygenases, and glucan synthases further supports the biological validity of the predicted gene models.
-
-## Functional annotation (eggNOG)
-
-Functional annotation was also performed using eggNOG-mapper on the protein sequences produced by BRAKER (`braker.aa`). This was done because BRAKER gave a better RNA-supported annotation than the earlier AUGUSTUS-only prediction.
-
-eggNOG results:
-
-- annotated protein hits: 2052
-- input protein set: ~4000 predicted proteins/transcripts
-- annotation file: `chr3_braker_functional.emapper.annotations`
-
-So around half of the predicted proteins could be functionally annotated. This is quite reasonable for a de novo genome project, since some predicted genes may be novel, fragmented, or simply missing good matches in databases.
-
-The most common functional categories included:
-
-- S: unknown function
-- O: post-translational modification / protein turnover / chaperones
-- L: replication, recombination and repair
-- T: signal transduction
-- K: transcription
-- J: translation
-
-The high number of unknown functions is expected, but the presence of categories like signal transduction, transcription and chaperones is interesting because these are relevant for stress responses.
-
-Some common functional descriptions included transposon-related proteins, protein kinases, transcription factors and retrotransposon proteins. This suggests that the chromosome contains both regulatory genes and repetitive/transposable elements, which is common in plant genomes.
-
-## Differential expression analysis (DESeq2)
-
-Differential expression analysis was performed using DESeq2 on RNA-seq data from control and heat-treated samples. Gene counts were generated using featureCounts based on the BRAKER annotation.
-
-Using BRAKER improved the read assignment compared to the earlier AUGUSTUS-based annotation. With AUGUSTUS, only about 3% of reads were assigned to genes, while the BRAKER annotation increased this to around 6–7%. This suggests that the RNA-supported BRAKER gene models fit the expression data better.
-
-Results:
-
-- significant genes (padj < 0.05): 609
-
-Several genes showed strong changes in expression, indicating a clear transcriptional response to heat treatment. Since the analysis is based only on chromosome 3, this is not the full heat stress response of the organism, but it still shows that many genes on this chromosome respond strongly to heat.
-
-## Integration of DESeq2 and eggNOG
+## 4.3 Integration of DESeq2 and eggNOG
 
 To interpret the biological meaning of the differentially expressed genes, the significant DESeq2 genes were matched with the eggNOG annotations.
 
@@ -277,7 +164,7 @@ This makes biological sense because heat stress can cause protein misfolding and
 
 Overall, the combined DESeq2 and eggNOG results support a clear heat stress response on chromosome 3, involving protein folding, oxidative stress defense and regulation of gene expression.
 
-## Important differentially expressed genes (heat stress response)
+## 4.4 Important differentially expressed genes (heat stress response)
 
 | Category | Gene IDs | Function | Biological relevance |
 |----------|---------|----------|----------------------|
@@ -297,12 +184,6 @@ Overall, the combined DESeq2 and eggNOG results support a clear heat stress resp
 The table shows a clear enrichment of genes involved in protein folding, stress protection, and oxidative stress response.  
 This strongly supports that the observed differential expression is driven by a biological heat stress response.
 
-
-## Repeat masking and RNA remapping
-
-After the first BRAKER run, the polished chromosome 3 assembly was soft-masked with RepeatMasker to reduce the influence of repetitive regions during gene prediction. RNA-seq reads were then remapped to the masked genome using HISAT2. The resulting sorted BAM files were used as extrinsic RNA evidence for a final BRAKER3 run with the `--softmasking` option.
-
-The masked BRAKER annotation predicted 3388 genes and 3945 transcripts/protein sequences. This was very similar to the unmasked BRAKER run, which predicted 3989 proteins, suggesting that the annotation was relatively stable. However, the masked run was kept as the final structural annotation because it follows the more appropriate eukaryotic annotation workflow.
 
 # Additional analyses
 
