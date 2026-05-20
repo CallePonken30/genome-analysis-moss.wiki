@@ -24,7 +24,7 @@ Overall, the read quality looked good both before and after trimming. Around one
 
 **Figure 1.** Mean per-base sequence quality of chromosome 3 Illumina reads before and after trimming. 
 
-<img width="2400" height="1500" alt="illumina_raw_vs_trimmed_gc_content" src="https://github.com/user-attachments/assets/871d92a0-cb5f-4ce2-9a1e-2d9f54622110" />
+<img width="2400" alt="illumina_raw_vs_trimmed_gc_content" src="https://github.com/user-attachments/assets/871d92a0-cb5f-4ce2-9a1e-2d9f54622110" />
 
 **Figure 2.** GC-content distribution of chromosome 3 Illumina reads before and after trimming. The distributions remain highly similar after trimming, indicating that the overall sequence composition was preserved.
 
