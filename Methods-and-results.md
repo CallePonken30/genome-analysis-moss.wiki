@@ -20,7 +20,7 @@ FastQC was used to check the quality of the raw and trimmed Illumina reads, and 
 Overall, the read quality looked good both before and after trimming. Around one million reads were removed during trimming, which is not a very large reduction considering the size of the dataset. The GC-content distribution also stayed very similar after trimming (Figure 1), suggesting that the preprocessing step did not introduce any major bias into the data.
 
 
-<img width="2400" height="1500" alt="illumina_raw_vs_trimmed_quality" src="https://github.com/user-attachments/assets/4f969905-885b-468b-86fe-1cf74702f31b" />
+<img width="2400" alt="illumina_raw_vs_trimmed_quality" src="https://github.com/user-attachments/assets/4f969905-885b-468b-86fe-1cf74702f31b" />
 
 **Figure 1.** Mean per-base sequence quality of chromosome 3 Illumina reads before and after trimming. 
 
@@ -37,7 +37,7 @@ Chromosome 3 was assembled from Nanopore long reads using Flye. Long reads were 
 
 The assembly resulted in 48 contigs with a total length of about 16.9 Mb. The largest contig was around 3.6 Mb and the N50 was about 2.1 Mb, which suggests that the assembly was fairly continuous, although not completely assembled into one chromosome.
 
-<img width="923" height="726" alt="Flye_Graph" src="https://github.com/user-attachments/assets/a185d08e-09fb-4699-8daf-f502d83b7046" />
+<img width="923" alt="Flye_Graph" src="https://github.com/user-attachments/assets/a185d08e-09fb-4699-8daf-f502d83b7046" />
 
 **Figure 3.** Flye assembly graph of the chromosome 3 Nanopore assembly. The graph contains several connected components and branching structures, indicating repetitive regions and unresolved connections within the assembly.
 
@@ -55,7 +55,7 @@ After polishing, the number of contigs stayed the same, which is expected becaus
 | N50 | 2,097,893 bp | 2,101,818 bp |
 | GC content | 42.04% | 41.86% |
 
-<img width="3000" height="1800" alt="quast_polishing_summary" src="https://github.com/user-attachments/assets/d300e1a0-af33-4bfe-93cd-c3a362ddf076" />
+<img width="3000" alt="quast_polishing_summary" src="https://github.com/user-attachments/assets/d300e1a0-af33-4bfe-93cd-c3a362ddf076" />
 
 **Figure 4.** QUAST comparison of the chromosome 3 assembly before and after Pilon polishing. The number of contigs stayed the same, while N50 and total length increased slightly after polishing.
 
@@ -65,7 +65,7 @@ BUSCO was used to estimate completeness of the polished chromosome 3 assembly us
 
 At first this looks like a very low completeness score. However, this is expected because the analysis was only performed on chromosome 3, while BUSCO compares against genes expected across a more complete plant genome. Therefore, many BUSCO genes are missing simply because they are located on other chromosomes and not included in this assembly.
 
-<img width="2100" height="1500" alt="busco_chr3_summary" src="https://github.com/user-attachments/assets/6685aedc-8955-4932-b27c-224ddbf53275" />
+<img width="2100" alt="busco_chr3_summary" src="https://github.com/user-attachments/assets/6685aedc-8955-4932-b27c-224ddbf53275" />
 
 **Figure 5.** BUSCO completeness of the polished chromosome 3 assembly using the embryophyta_odb10 dataset. The low complete BUSCO value is expected because only chromosome 3 was assembled, not the full genome.
 
@@ -90,14 +90,14 @@ The final repeat-masked BRAKER3 annotation predicted 3388 genes and 3945 transcr
 
 Functional annotation was performed using eggNOG-mapper on the protein sequences predicted by the final BRAKER3 annotation. Of the 3945 predicted proteins, 1901 received a functional annotation, while 2044 had no clear annotation.
 
-<img width="2100" height="1500" alt="annotation_status_summary" src="https://github.com/user-attachments/assets/9fa8ce87-2a04-43c1-93e0-ac779cccf291" />
+<img width="2100" alt="annotation_status_summary" src="https://github.com/user-attachments/assets/9fa8ce87-2a04-43c1-93e0-ac779cccf291" />
 
 **Figure 6.** Functional annotation status of BRAKER-predicted proteins. Around half of the predicted proteins received an eggNOG annotation, while the remaining proteins had no clear functional annotation.
 
 The annotated proteins were then grouped into eggNOG COG categories. The largest category was proteins with unknown function, which is common in de novo genome annotation. Other common categories included protein turnover/chaperones, signal transduction, replication/repair, transcription and translation.
 
-<img width="2400" height="1500" alt="image" src="https://github.com/user-attachments/assets/c646d6a4-c50b-4165-807b-d81702740f8a" />
-<img width="2700" height="1800" alt="09_eggnog_COG_categories" src="https://github.com/user-attachments/assets/3d68323f-bc01-46e8-b9d1-958d5a92d688" />
+<img width="2400" alt="image" src="https://github.com/user-attachments/assets/c646d6a4-c50b-4165-807b-d81702740f8a" />
+<img width="2700" alt="09_eggnog_COG_categories" src="https://github.com/user-attachments/assets/3d68323f-bc01-46e8-b9d1-958d5a92d688" />
 
  7.** Main eggNOG COG categories among functionally annotated BRAKER-predicted proteins. Several common categories were related to regulation, protein turnover and basic cellular processes.
 
@@ -109,7 +109,7 @@ RNA-seq reads from control and heat-treated samples were mapped against the poli
 
 The PCA analysis showed a clear separation between control and heat-treated samples (Figure 8). PC1 explained 69% of the variance, while PC2 explained 19% of the variance. The clustering pattern suggests that the heat treatment had a strong effect on gene expression and that the biological replicates were relatively consistent within each condition.
 
-<img width="866" height="502" alt="Pca" src="https://github.com/user-attachments/assets/bcd42bcf-f228-4dc6-84f5-06ce2f6a2db8" />
+<img width="866" alt="Pca" src="https://github.com/user-attachments/assets/bcd42bcf-f228-4dc6-84f5-06ce2f6a2db8" />
 
 **Figure 8.** PCA plot of RNA-seq samples mapped to chromosome 3. Control and heat-treated samples separate clearly along PC1, indicating strong transcriptional differences between the conditions.
 
@@ -123,13 +123,13 @@ Differential expression analysis identified a large number of significantly regu
 | Downregulated genes | 293 |
 | Total significant genes | 560 |
 
-<img width="1800" height="1500" alt="significant_de_genes" src="https://github.com/user-attachments/assets/4fd8e7f7-411f-40ca-921f-66c0e2a7ae55" />
+<img width="1800" alt="significant_de_genes" src="https://github.com/user-attachments/assets/4fd8e7f7-411f-40ca-921f-66c0e2a7ae55" />
 
 **Figure 9.** Number of significantly upregulated and downregulated genes identified by DESeq2 analysis under heat treatment.
 
 The volcano plot showed that many genes had both large fold changes and strong statistical significance during heat stress (Figure 10). Several genes associated with stress responses and signaling were among the most strongly upregulated genes, including BAG-domain proteins, CDPK-related genes and SERK-related genes.
 
-<img width="2700" height="1800" alt="06_volcano_heat_response" src="https://github.com/user-attachments/assets/28cee24a-1505-44f1-8e08-7677438d0748" />
+<img width="2700" alt="06_volcano_heat_response" src="https://github.com/user-attachments/assets/28cee24a-1505-44f1-8e08-7677438d0748" />
 
 **Figure 10.** Volcano plot showing differential gene expression during heat treatment. Significantly regulated genes are highlighted in turquoise, while non-significant genes are shown in red. Dashed lines indicate significance and fold-change thresholds.
 
@@ -201,7 +201,7 @@ This suggests that some genomic regions are conserved between the moss species, 
 
 [chr3_vs_cpurpureus.pdf](https://github.com/user-attachments/files/27474705/chr3_vs_cpurpureus.pdf)
 
-<img width="2400" height="1800" alt="chr3_vs_cpurpureus_dotplot" src="https://github.com/user-attachments/assets/a3511206-4405-4263-a85c-e4dd3f172b75" />
+<img width="2400" alt="chr3_vs_cpurpureus_dotplot" src="https://github.com/user-attachments/assets/a3511206-4405-4263-a85c-e4dd3f172b75" />
 
 
 ### 2. Interpretation of synteny
@@ -241,7 +241,7 @@ The annotation identified typical chloroplast genes such as photosystem genes (`
 
 The chloroplast genome structure was visualized using OGDRAW and showed the expected LSC, SSC and IR regions.
 
-<img width="5000" height="5000" alt="GenAnaCalle_scaffold_1--1321-,1331 ,1337-,1331-,1333 _OGDRAW" src="https://github.com/user-attachments/assets/6514f6fd-3bdf-4852-99fe-bc3af23a94ec" />
+<img width="5000" alt="GenAnaCalle_scaffold_1--1321-,1331 ,1337-,1331-,1333 _OGDRAW" src="https://github.com/user-attachments/assets/6514f6fd-3bdf-4852-99fe-bc3af23a94ec" />
 
 
 ### 3. Gene density comparison
@@ -254,7 +254,7 @@ The chromosome 3 assembly contained 3447 predicted genes in approximately 16.93 
 
 The chloroplast genome therefore had a much higher gene density than chromosome 3. This is expected because chloroplast genomes are compact and contain much less non-coding and repetitive DNA than nuclear chromosomes.
 
-<img width="2100" height="1500" alt="gene_density_comparison" src="https://github.com/user-attachments/assets/5f8fab8d-6f98-4e4c-9b76-a1f39ff6a60e" />
+<img width="2100" alt="gene_density_comparison" src="https://github.com/user-attachments/assets/5f8fab8d-6f98-4e4c-9b76-a1f39ff6a60e" />
 
 
 ### 4. Coverage analysis
