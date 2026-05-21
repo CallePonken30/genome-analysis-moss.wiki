@@ -33,38 +33,47 @@ The project will use:
 - Nanopore long-read sequencing data for primary genome assembly
 - Illumina short-read sequencing data for assembly polishing
 - RNA-seq data for differential gene expression analysis
-- Hi-C data for chromosome-level scaffolding
 
 
 ## Planned analyses and software
-The planned workflow is:
 
-1. Quality control of sequencing reads  
-   Software: FastQC  
+The planned workflow was:
 
-2. Read trimming and filtering  
-   Software: Trimmomatic
+- Quality control of sequencing reads  
+  **Software:** FastQC
 
-3. Genome assembly of long reads  
-   Software: Flye
+- Read trimming and filtering  
+  **Software:** Trimmomatic
 
-4. Assembly polishing with short reads  
-   Software: Pilon  
+- Genome assembly of long reads  
+  **Software:** Flye
 
-5. Assembly quality evaluation  
-   Software: BUSCO and QUAST  
+- Assembly polishing with short reads  
+  **Software:** Pilon
 
-6. Structural genome annotation  
-   Software: BRAKER / AUGUSTUS  
+- Assembly quality evaluation  
+  **Software:** BUSCO and QUAST
 
-7. Functional annotation  
-   Software: InterProScan 
+- Structural genome annotation  
+  **Software:** BRAKER / AUGUSTUS
 
-8. RNA-seq mapping  
-   Software: HISAT2 or STAR  
+- Functional annotation  
+  **Software:** eggNOG-mapper *(originally InterProScan was planned)*
 
-9. Differential expression analysis  
-   Software: DESeq2  
+- Repeat identification and masking  
+  **Software:** RepeatMasker
+
+- RNA-seq mapping  
+  **Software:** HISAT2
+
+- Differential expression analysis  
+  **Software:** DESeq2
+
+- Synteny analysis against a related moss genome  
+  **Software:** minimap2 and R
+
+- Chloroplast genome assembly and annotation  
+  **Software:** GetOrganelle, QUAST and GeSeq
 
 
 ## Time frame and checkpoints
@@ -78,7 +87,7 @@ The project will try to follow this timeline:
 
 Important checkpoints are:
 
-- Successful genome assembly
+- Successful genome assembly (chr3)
 - Assembly quality metrics obtained
 - Annotation files generated
 - Differential expression results produced
@@ -114,7 +123,7 @@ The GitHub repository will contain:
 ## Expected results
 It is expected that:
 
-- a draft genome assembly of reasonable completeness will be produced
+- a draft genome assembly of reasonable completeness will be produced (chr3)
 - a set of predicted genes will be identified
 - a subset of genes will show differential expression under heat stress
 - results will be broadly consistent with the conclusions of the original paper, although minor differences may occur due to methodological choices
