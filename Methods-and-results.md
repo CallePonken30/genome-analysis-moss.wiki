@@ -184,7 +184,7 @@ Overall, the combined DESeq2 and eggNOG results support a clear heat stress resp
 The table shows a clear enrichment of genes involved in protein folding, stress protection, and oxidative stress response.  
 This strongly supports that the observed differential expression is driven by a biological heat stress response.
 
-# 5 Overall conclusion
+# 5. Overall conclusion
 
 Overall, the project successfully generated and evaluated a chromosome 3 assembly from Niphotrichum japonicum using long-read and short-read sequencing data. The polishing and quality evaluation steps improved the assembly quality, while RNA mapping and annotation identified biologically relevant genes and expression patterns.
 
@@ -193,7 +193,7 @@ The differential expression analysis suggested that several stress-related genes
 In addition, the chloroplast assembly appeared highly complete and gene dense compared to chromosome 3, which is expected due to the compact structure of chloroplast genomes. Together, these results provide insight into both the structural organization and functional biology of the moss genome, while also demonstrating how different bioinformatics tools can be combined in a genome analysis workflow.
 
 
-# Additional analyses
+# 6. Additional analyses
 
 ## III) Plotting Synteny with a Related Genome
 
